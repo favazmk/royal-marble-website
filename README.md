@@ -12,7 +12,7 @@ npm run build      # static site in out/ — upload anywhere
 
 ## Pages
 
-`/` home · `/about` · `/services` · `/materials` · `/facades` · `/projects` · `/contact`
+`/` home · `/about` · `/services` · `/materials` · `/facades` · `/projects` · `/certificates` · `/contact`
 
 All copy that is data (materials, services, projects, process, FAQ, certifications)
 lives in `content/data.ts`. Contact details live in `lib/site.ts`.
@@ -45,6 +45,19 @@ No code changes needed. Rebuild the placeholder with
 studio, the services bento renders, the facade rail renders and the recent-work rail; inner pages use
 different photography for the same topics. Check after changes by building and grepping `out/*/index.html`
 for repeated `<img src>` values.
+
+## Certificates
+
+`/certificates` shows the facade-system certificates (Cosentino/Dekton, Rockany ×2, Al Jedar Steel) in a
+viewer with PDF downloads, plus the ISO register. They are issued to the sister company,
+Al Jouda Wal Eltizam Technical Services, and the page says so.
+
+The client's scans were 13–27 MB PDFs, so the site serves rebuilt copies instead:
+
+1. Save a straightened 200 dpi JPEG master as `assets/certificates/<slug>.jpg`
+   (e.g. `pdftoppm -r 200 -png scan.pdf out`, rotated upright).
+2. `python -I scripts/build-certificates.py` writes `public/certificates/<slug>.webp`, `-sm.webp` and an A4 `.pdf` (~150–200 KB).
+3. Add an entry to `CERTIFICATES` in `content/data.ts`.
 
 ## Motion
 
