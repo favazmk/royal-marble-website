@@ -52,11 +52,10 @@ export function Intro() {
         {STATS.map((s, i) => (
           <Reveal key={s.label} delay={i * 70} className={`u-card flex flex-col justify-between p-5 md:p-7 ${i === 2 ? 'bg-[var(--color-espresso)] text-[var(--color-paper)]' : ''}`}>
             <span className={`u-label ${i === 2 ? 'text-[var(--color-gold-2)]' : 'text-[var(--color-ink-3)]'}`}>0{i + 1}</span>
-            <div className="mt-8 md:mt-10">
-              {/* The prefixed figure (AED 15M+) is the long one: it gets a smaller
-                  phone step so it never wraps in a half-width bento cell. Both
-                  clamps cap at the same 4.4rem, so desktop is unchanged. */}
-              <p className={`font-extralight leading-[1.05] tracking-[-0.04em] md:leading-none [font-family:var(--font-outfit)] ${'prefix' in s ? 'text-[clamp(1.5rem,6.2vw,4.4rem)]' : 'text-[clamp(2rem,8.6vw,4.4rem)]'}`}>
+            <div className="mt-8 [container-type:inline-size] md:mt-10">
+              {/* The prefixed figure (AED 100M+) is the long one: it is sized from the
+                  card width (about 5em wide, so 19cqi fills 95%) and never wraps. */}
+              <p className={`font-extralight leading-[1.05] tracking-[-0.04em] md:leading-none [font-family:var(--font-outfit)] ${'prefix' in s ? 'text-[min(19cqi,4.4rem)]' : 'text-[clamp(2rem,8.6vw,4.4rem)]'}`}>
                 <Counter to={s.value} prefix={'prefix' in s ? s.prefix : ''} suffix={s.suffix} />
               </p>
               <p className={`mt-2 text-[0.82rem] md:mt-3 md:text-sm ${i === 2 ? 'text-white/70' : 'text-[var(--color-ink-2)]'}`}>{s.label}</p>

@@ -9,7 +9,7 @@ import { PointerSheen } from '@/components/ui/PointerSheen';
 import { SiteJsonLd } from '@/components/layout/JsonLd';
 import { SITE } from '@/lib/site';
 
-const outfit = Outfit({ subsets: ['latin'], weight: ['200', '300', '400', '500'], variable: '--font-outfit', display: 'swap' });
+const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit', display: 'swap' });
 const manrope = Manrope({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-manrope', display: 'swap' });
 
 export const metadata: Metadata = {

@@ -22,7 +22,7 @@ export const MATERIALS: Material[] = [
     texture: '/img/stone/calacatta.webp',
     photo: '/img/materials/calacatta.webp',
     tone: '#efe7dc',
-    body: 'Bright warm white with bold grey and gold-beige veining. Book-matched slab to slab for feature walls, islands and statement floors.',
+    body: 'Soft milky white with smoky grey veins and touches of warm beige. Book-matched slab to slab for feature walls, islands and statement floors.',
     uses: ['Feature walls', 'Kitchen islands', 'Bathrooms'],
   },
   {
@@ -33,7 +33,7 @@ export const MATERIALS: Material[] = [
     texture: '/img/stone/blackgold.webp',
     photo: '/img/materials/nero.webp',
     tone: '#1d1714',
-    body: 'Deep black marble crossed with flowing veins of gold. Made for lobbies, staircases and surfaces that should stop people mid-step.',
+    body: 'Deep black marble crossed with irregular veins of honey gold. Made for lobbies, staircases and surfaces that should stop people mid-step.',
     uses: ['Staircases', 'Lobbies', 'Countertops'],
   },
   {
@@ -44,7 +44,7 @@ export const MATERIALS: Material[] = [
     texture: '/img/stone/emerald.webp',
     photo: '/img/materials/emerald.webp',
     tone: '#16392b',
-    body: 'Rich green marble with white and jade veins. A jewel for reception desks, bars, vanities and luxury hospitality interiors.',
+    body: 'Deep forest-green marble with broken white and sage veins. A jewel for reception desks, bars, vanities and luxury hospitality interiors.',
     uses: ['Reception desks', 'Vanities', 'Hospitality'],
   },
   {
@@ -55,7 +55,7 @@ export const MATERIALS: Material[] = [
     texture: '/img/stone/travertine.webp',
     photo: '/img/materials/travertine.webp',
     tone: '#cdb48f',
-    body: 'Warm honey travertine with horizontal strata. Filled and honed for facades, pool decks, spa interiors and calm, sunlit floors.',
+    body: 'Warm ivory and walnut-beige travertine with natural horizontal layers. Filled and honed for facades, pool decks, spa interiors and calm, sunlit floors.',
     uses: ['Facades', 'Pool decks', 'Floors'],
   },
   {
@@ -66,7 +66,7 @@ export const MATERIALS: Material[] = [
     texture: '/img/stone/azul.webp',
     photo: '/img/materials/azul.webp',
     tone: '#1f3c66',
-    body: 'Rare blue quartzite with waves of white and silver. Harder than marble, for signature countertops and bespoke one-off pieces.',
+    body: 'Rare dusty-blue quartzite with folded layers of white and rust. Harder than marble, for signature countertops and bespoke one-off pieces.',
     uses: ['Signature counters', 'Bars', 'Bespoke pieces'],
   },
 ];
@@ -126,8 +126,8 @@ export const SERVICES: Service[] = [
     title: 'Countertops & vanities',
     short: 'Kitchens, islands and vanities in stone and quartz.',
     body: 'Waterfall islands, mitred edges, integrated sinks and vanities in marble, granite, quartz and porcelain, templated on site and finished in our Umm Al Quwain factory.',
-    image: '/img/services/kitchen.webp',
-    photo: '/img/work/kitchen-calacatta.webp',
+    image: '/img/residence/kitchen-counter.webp',
+    photo: '/img/residence/long-vanity.webp',
     points: ['Waterfall & mitred edges', 'Templated on site', 'Marble, quartz, granite'],
   },
   {
@@ -238,13 +238,23 @@ export const PROJECTS: Project[] = [
 /** Recent site photography from the client's own shoot — home page only, so nothing repeats the project archive. */
 export const WORK = [
   { id: 'lobby', title: 'Residential tower lobby', scope: 'Book-matched marble walls & polished floors', category: 'Residential', image: '/img/work/lobby-blue.webp' },
-  { id: 'vanity', title: 'Calacatta double vanity', scope: 'Templated, mitred & installed', category: 'Interiors', image: '/img/work/vanity-calacatta.webp' },
+  { id: 'vanity', title: 'Marble double vanity', scope: 'Fluted corners, undermount basins', category: 'Interiors', image: '/img/residence/double-vanity.webp' },
   { id: 'facade', title: 'Mid-rise apartment block', scope: 'Large-format porcelain facade', category: 'Facades', image: '/img/work/facade-apartment.webp' },
   { id: 'inlay', title: 'Waterjet floor inlay', scope: 'Nero bands set in white marble', category: 'Flooring', image: '/img/work/floor-inlay.webp' },
   { id: 'reception', title: 'Reception & entrance hall', scope: 'Marble desk, walls and floor', category: 'Commercial', image: '/img/work/reception.webp' },
   { id: 'columns', title: 'Lit marble columns', scope: 'Cladding with integrated light lines', category: 'Interiors', image: '/img/work/column-detail.webp' },
   { id: 'lounge', title: 'Lobby lounge', scope: 'Polished stone floor, full-height cladding', category: 'Residential', image: '/img/work/lounge.webp' },
   { id: 'tables', title: 'Stone-topped tables', scope: 'Bespoke cut-to-shape tops', category: 'Bespoke', image: '/img/work/tables-detail.webp' },
+];
+
+/** One finished Dubai apartment, projects page. */
+export const RESIDENCE = [
+  { title: 'Waterfall kitchen island', image: '/img/residence/kitchen-island.webp', alt: 'Kitchen island in white grey-veined marble with waterfall sides and three bar stools' },
+  { title: 'Marble cooking niche', image: '/img/residence/cooking-niche.webp', alt: 'Cooking niche with marble worktop, splashback and marble-faced cabinets framed in oak' },
+  { title: 'Curved fluted bath wall', image: '/img/residence/fluted-bath.webp', alt: 'Freestanding bath in front of a curved wall of fluted white marble' },
+  { title: 'Fluted vanity corner', image: '/img/residence/fluted-vanity.webp', alt: 'Marble vanity with a rounded, fluted corner and an undermount basin' },
+  { title: 'Solid marble console', image: '/img/residence/console.webp', alt: 'Console table with rounded marble top on marble legs in an entrance hall' },
+  { title: 'Powder room', image: '/img/residence/powder-room.webp', alt: 'Powder room with marble walls, floor and a curved marble vanity on oak' },
 ];
 
 /** From the pre-qualification record of completed packages. Values withheld on purpose. */

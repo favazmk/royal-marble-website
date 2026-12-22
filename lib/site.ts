@@ -50,7 +50,7 @@ export const NAV = [
 export const STATS = [
   { value: 2019, label: 'Factory established', suffix: '' },
   { value: 18, label: 'Major contracts delivered', suffix: '+' },
-  { value: 15, label: 'In completed stone packages', prefix: 'AED ', suffix: 'M+' },
+  { value: 100, label: 'In completed stone packages', prefix: 'AED ', suffix: 'M+' },
   { value: 3, label: 'ISO certifications', suffix: '' },
 ] as const;
 

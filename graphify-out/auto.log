@@ -82,3 +82,20 @@ Re-extracting code files in . (no LLM needed)...
 [graphify watch] graph.json, graph.html and GRAPH_REPORT.md updated in graphify-out
 Code graph updated. For doc/paper/image changes run /graphify --update in your AI assistant.
 Tip: set GEMINI_API_KEY or GOOGLE_API_KEY to use Gemini for semantic extraction.
+
+=== Tue Dec 22 12:07:08 2026 ===
+[graphify watch] community set changed since labeling (16 saved labels, 15 communities now; renamed 6 community(ies) by their hub). Run `graphify label` to refresh names with the LLM.
+Re-extracting code files in . (no LLM needed)...
+[graphify watch] 358 file(s) not classified (no supported extension or shebang), skipped: .gitignore, .vercelignore, 0001.avif, 0002.avif, 0003.avif, 0004.avif (+352 more)
+[graphify] backed up curated graph (5 files) -> 2026-12-22/
+[graphify watch] Rebuilt: 307 nodes, 692 edges, 15 communities
+[graphify watch] graph.json, graph.html and GRAPH_REPORT.md updated in graphify-out
+Code graph updated. For doc/paper/image changes run /graphify --update in your AI assistant.
+Tip: set GEMINI_API_KEY or GOOGLE_API_KEY to use Gemini for semantic extraction.
+
+=== Tue Dec 22 12:17:10 2026 ===
+Re-extracting code files in . (no LLM needed)...
+[graphify watch] 358 file(s) not classified (no supported extension or shebang), skipped: .gitignore, .vercelignore, 0001.avif, 0002.avif, 0003.avif, 0004.avif (+352 more)
+[graphify watch] No code-graph topology changes detected; outputs left untouched.
+Code graph updated. For doc/paper/image changes run /graphify --update in your AI assistant.
+Tip: set GEMINI_API_KEY or GOOGLE_API_KEY to use Gemini for semantic extraction.

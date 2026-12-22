@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { TRACK_RECORD } from '@/content/data';
 import { Breadcrumbs, PageHero } from '@/components/sections/PageHero';
 import { ProjectGrid } from '@/components/sections/ProjectGrid';
+import { Residence } from '@/components/sections/Residence';
 import { Heading } from '@/components/ui/Heading';
 import { Reveal } from '@/components/ui/Reveal';
 import { Cta } from '@/components/sections/Cta';
@@ -31,6 +32,8 @@ export default function ProjectsPage() {
       <section className="u-shell py-14 md:py-28" aria-label="Project gallery">
         <ProjectGrid />
       </section>
+
+      <Residence />
 
       <section className="u-shell pb-16" aria-labelledby="record">
         <Reveal className="u-card p-6 md:p-12">

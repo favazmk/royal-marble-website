@@ -76,13 +76,14 @@ export function MaterialsStudio() {
     (async () => {
       const THREE = await import('three');
       const { RoomEnvironment } = await import('three/examples/jsm/environments/RoomEnvironment.js');
+      const { RoundedBoxGeometry } = await import('three/examples/jsm/geometries/RoundedBoxGeometry.js');
       if (disposed) return;
 
       const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.05;
+      renderer.toneMapping = THREE.NeutralToneMapping; // keeps the photographed stone colour
+      renderer.toneMappingExposure = 0.74;
 
       const scene = new THREE.Scene();
       const pmrem = new THREE.PMREMGenerator(renderer);
@@ -100,22 +101,53 @@ export function MaterialsStudio() {
         return t;
       });
 
+      // Honed stone, not glass: soft broad reflections, with the photo itself
+      // as a faint relief so pits and fissures catch the light.
       const face = (tex: import('three').Texture) =>
-        new THREE.MeshPhysicalMaterial({ map: tex, roughness: 0.16, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 0.9 });
-      const edge = new THREE.MeshPhysicalMaterial({ color: 0xd9d1c6, roughness: 0.35, clearcoat: 0.6, envMapIntensity: 0.7 });
+        new THREE.MeshPhysicalMaterial({ map: tex, bumpMap: tex, bumpScale: 1.2, roughness: 0.42, clearcoat: 0.25, clearcoatRoughness: 0.3, envMapIntensity: 0.48 });
+      // Sawn edge: the veins run through it, fading from one stone to the next mid-flip.
+      const edgeMix = { a: { value: textures[0] }, b: { value: textures[1] }, t: { value: 0 } };
+      const edge = new THREE.MeshStandardMaterial({ map: textures[0], roughness: 0.85, envMapIntensity: 0.5 });
+      edge.onBeforeCompile = (s) => {
+        s.uniforms.edgeA = edgeMix.a;
+        s.uniforms.edgeB = edgeMix.b;
+        s.uniforms.edgeT = edgeMix.t;
+        s.fragmentShader = `uniform sampler2D edgeA; uniform sampler2D edgeB; uniform float edgeT;\n${s.fragmentShader}`.replace(
+          '#include <map_fragment>',
+          'diffuseColor *= mix(texture2D(edgeA, vMapUv), texture2D(edgeB, vMapUv), edgeT) * vec4(vec3(0.86), 1.0);',
+        );
+      };
       const front = face(textures[0]);
       const back = face(textures[1]);
-      // BoxGeometry groups: +x, -x, +y, -y, +z (front), -z (back).
-      const slab = new THREE.Mesh(new THREE.BoxGeometry(2.3, 3.45, 0.09), [edge, edge, edge, edge, front, back]);
+      // Groups: +x, -x, +y, -y, +z (front), -z (back). UVs are laid out from
+      // position so the pattern wraps from the face onto the edges at true scale.
+      const [W, H, D] = [2.3, 3.45, 0.17];
+      const geo = new RoundedBoxGeometry(W, H, D, 3, 0.014);
+      const pos = geo.attributes.position;
+      const uv = geo.attributes.uv;
+      const side = pos.count / 6;
+      for (let i = 0; i < pos.count; i++) {
+        const g = Math.floor(i / side);
+        const depth = D / 2 - pos.getZ(i);
+        let u = pos.getX(i) / W + 0.5;
+        let v = pos.getY(i) / H + 0.5;
+        if (g === 0) u = 1 - depth / W;
+        else if (g === 1) u = depth / W;
+        else if (g === 2) v = 1 - depth / H;
+        else if (g === 3) v = depth / H;
+        else if (g === 5) u = 1 - u;
+        uv.setXY(i, u, v);
+      }
+      const slab = new THREE.Mesh(geo, [edge, edge, edge, edge, front, back]);
       scene.add(slab);
 
-      const key = new THREE.DirectionalLight(0xfff1dc, 2.2);
+      const key = new THREE.DirectionalLight(0xfffbf5, 1.0);
       key.position.set(-3, 4, 5);
       scene.add(key);
-      const rim = new THREE.PointLight(0xd6b47a, 5, 16);
+      const rim = new THREE.PointLight(0xfff1de, 2, 16);
       rim.position.set(3, -1, 6);
       scene.add(rim);
-      scene.add(new THREE.AmbientLight(0xffffff, 0.25));
+      scene.add(new THREE.AmbientLight(0xffffff, 0.2));
 
       let needsRender = true;
       let slabX = 0;
@@ -151,8 +183,10 @@ export function MaterialsStudio() {
       section.addEventListener('pointermove', onMove);
       section.addEventListener('pointerleave', onLeave);
 
-      const io = new IntersectionObserver(([e]) => {
-        visible = e.isIntersecting;
+      const io = new IntersectionObserver((entries) => {
+        // Several changes can queue up while the scene loads: the last one is current.
+        visible = entries[entries.length - 1].isIntersecting;
+        cancelAnimationFrame(raf);
         if (visible) { needsRender = true; loop(); }
       });
       io.observe(section);
@@ -175,8 +209,13 @@ export function MaterialsStudio() {
         // Re-skin whichever face is turned away (see turns()).
         const fi = Math.min(N - 1, 2 * Math.round(n / 2));
         const bi = Math.min(N - 1, 2 * Math.floor(n / 2) + 1);
-        if (fi !== frontIdx) { front.map = textures[fi]; front.needsUpdate = true; frontIdx = fi; }
-        if (bi !== backIdx) { back.map = textures[bi]; back.needsUpdate = true; backIdx = bi; }
+        if (fi !== frontIdx) { front.map = front.bumpMap = textures[fi]; front.needsUpdate = true; frontIdx = fi; }
+        if (bi !== backIdx) { back.map = back.bumpMap = textures[bi]; back.needsUpdate = true; backIdx = bi; }
+
+        const from = Math.min(N - 1, Math.floor(n));
+        edgeMix.a.value = textures[from];
+        edgeMix.b.value = textures[Math.min(N - 1, from + 1)];
+        edgeMix.t.value = smooth(0.3, 0.7, n - from);
 
         const flipping = Math.sin((n % 1) * Math.PI); // 0 at rest, 1 mid-flip
         slab.rotation.y = n * Math.PI + pointer.x * 0.28 - 0.18;

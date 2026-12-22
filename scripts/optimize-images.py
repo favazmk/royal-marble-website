@@ -59,9 +59,9 @@ SLOTS = CLIENT / 'slots'  # picks from the client's Drive shoot, one per site sl
 
 
 def main():
-    # Stone textures for the 3D slab + swatches (ChatGPT renders, kept by client request)
+    # Stone textures for the 3D slab + swatches (ChatGPT renders, prompted as straight-on quarry photos)
     for name in ['calacatta', 'blackgold', 'emerald', 'travertine', 'azul']:
-        save(GEN / f'rm-tex-{name}.png', PUB / 'img' / 'stone' / f'{name}.webp', 1024, 86)
+        save(GEN / f'rm-nat-{name}.png', PUB / 'img' / 'stone' / f'{name}.webp', 1024, 86)
 
     # Service / editorial photography (home bento, page heroes, CTA)
     services = {
@@ -112,6 +112,12 @@ def main():
         im.save(tmp)
         save(tmp, PUB / 'img' / 'work' / f'{src.stem}.webp', 1600 if im.width >= im.height else 1067, 80)
         tmp.unlink()
+
+    # Finished Dubai residence (client phone photos, already well exposed: no grading).
+    # powder-room is cropped below the mirror, which caught the photographer.
+    for src in sorted((CLIENT / 'residence').glob('*.jpg')):
+        crop = (lambda im: (0, 216, im.width, im.height)) if src.stem == 'powder-room' else None
+        save(src, PUB / 'img' / 'residence' / f'{src.stem}.webp', 1600, 82, crop)
 
     # Facade system renders
     for code, fx in {'sa6': 'sa6', 'ca': 'ca', 'ra': 'ra', 'uc': 'uc'}.items():
