@@ -304,13 +304,15 @@ async function main() {
   const cuts = await detectCuts(input, src, result.frameCount);
   if (cuts.length) console.log(`  shot changes at frame ${cuts.join(', ')} — the renderer dissolves across them`);
 
+  // Frames are cached for a year (vercel.json), so each build needs new URLs.
+  const version = Date.now().toString(36);
   manifest.tiers[tier] = {
     frameCount: result.frameCount,
     width: result.width,
     height: result.height,
     aspect: Number((result.width / result.height).toFixed(4)),
-    pattern: `/film/${tier}/{n}.avif`,
-    patternFallback: `/film/${tier}/{n}.webp`,
+    pattern: `/film/${tier}/{n}.avif?v=${version}`,
+    patternFallback: `/film/${tier}/{n}.webp?v=${version}`,
     pad: 4,
     cuts,
   };

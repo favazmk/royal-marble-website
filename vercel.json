@@ -1,3 +1,6 @@
 {
-  "redirects": [{ "source": "/facades", "destination": "/materials#facades", "permanent": true }, { "source": "/facades/", "destination": "/materials#facades", "permanent": true }]
+  "redirects": [{ "source": "/facades", "destination": "/materials#facades", "permanent": true }, { "source": "/facades/", "destination": "/materials#facades", "permanent": true }],
+  "headers": [
+    { "source": "/film/(desktop|mobile)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+  ]
 }

@@ -6,8 +6,8 @@
       "width": 1920,
       "height": 1080,
       "aspect": 1.7778,
-      "pattern": "/film/desktop/{n}.avif",
-      "patternFallback": "/film/desktop/{n}.webp",
+      "pattern": "/film/desktop/{n}.avif?v=6b2ab5f8",
+      "patternFallback": "/film/desktop/{n}.webp?v=6b2ab5f8",
       "pad": 4,
       "cuts": []
     },
@@ -16,8 +16,8 @@
       "width": 1080,
       "height": 1920,
       "aspect": 0.5625,
-      "pattern": "/film/mobile/{n}.avif",
-      "patternFallback": "/film/mobile/{n}.webp",
+      "pattern": "/film/mobile/{n}.avif?v=6b2ab5f8",
+      "patternFallback": "/film/mobile/{n}.webp?v=6b2ab5f8",
       "pad": 4,
       "cuts": []
     }
