@@ -276,7 +276,7 @@ export function ScrollFilm({ manifest, chapters, scrollLength = 4 }: Props) {
         <div className="relative h-[100svh] w-full">
           <picture>
             <source media="(max-width: 900px)" srcSet="/film/poster-mobile.webp" type="image/webp" />
-            <img src="/film/poster-desktop.webp" alt="Opening frame of the Royal Marble film: a marble-clad villa at golden hour." className="absolute inset-0 h-full w-full object-cover" />
+            <img src="/film/poster-desktop.webp" alt="Opening frame of the Royal Marble film: a travertine-clad mansion at golden hour." className="absolute inset-0 h-full w-full object-cover" />
           </picture>
           <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/10 to-transparent" />
           {intro}
@@ -303,9 +303,9 @@ export function ScrollFilm({ manifest, chapters, scrollLength = 4 }: Props) {
     >
       <h1 className="sr-only">Royal Marble — marble factory, supply and installation in the UAE</h1>
       <p className="sr-only">
-        A continuous drone shot at golden hour: it approaches a Dubai villa clad in travertine and marble, flies in through
-        a marble pivot door, rises past a book-matched marble wall and floating staircase, passes the kitchen and ends on
-        the pool terrace facing the open sea at sunset.
+        A continuous shot at golden hour: it approaches a large mansion clad in natural travertine, enters through a tall
+        walnut door, passes a travertine stair hall and the living room with its fireplace, then turns into the kitchen
+        and dining area.
       </p>
 
       <div ref={stageRef} className="absolute inset-0 overflow-hidden bg-[var(--color-night)]" style={{ clipPath: 'inset(14px round 28px)' }}>

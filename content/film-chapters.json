@@ -1,54 +1,54 @@
 {
-  "$comment": "Progress ranges are 0-1 across the pinned scroll distance, timed against the final Gemini masters (exterior 0-2s, entrance 2-2.5s, stair hall 2.5-4s, living 4-6s, kitchen 6-7.5s, terrace 7.5-10s; film time = progress / SETTLE_FROM) (a drone tour of a marble villa). Re-check them against the final master. The last chapter must clear before SETTLE_FROM in ScrollFilm.",
+  "$comment": "Progress ranges are 0-1 across the pinned scroll distance, timed against the travertine mansion master (exterior 0-3.5s, entrance 3.5-6.5s, stair hall 6.5-8.5s, living 8.5-11.5s, kitchen and dining 12.5-15s; film time = progress / SETTLE_FROM). Re-check them if the master changes. The last chapter must clear before SETTLE_FROM in ScrollFilm.",
   "chapters": [
     {
       "id": "facade",
       "index": "01",
       "label": "Facade",
       "headline": "Architecture, written in stone.",
-      "body": "Travertine and marble facades on ventilated systems — cut in our factory, fixed with millimetre joints.",
-      "short": "Ventilated stone facades, millimetre joints.",
+      "body": "Natural travertine facades on ventilated systems — cut in our factory, fixed with millimetre joints.",
+      "short": "Natural travertine facades, millimetre joints.",
       "from": 0.12,
-      "to": 0.2
+      "to": 0.23
     },
     {
       "id": "threshold",
       "index": "02",
-      "label": "Threshold",
+      "label": "Entrance",
       "headline": "First impressions, cut to fit.",
-      "body": "Nero Marquina cladding, marble-clad pivot doors and entrances that set the tone before you step inside.",
-      "short": "Nero Marquina cladding and marble-clad pivot doors.",
-      "from": 0.2,
-      "to": 0.33
+      "body": "Dark travertine portals, wide stone steps and entrances that set the tone before you step inside.",
+      "short": "Dark travertine portals and wide stone steps.",
+      "from": 0.23,
+      "to": 0.4
+    },
+    {
+      "id": "hall",
+      "index": "03",
+      "label": "Stair hall",
+      "headline": "One stone, floor to stair.",
+      "body": "Walls, floors and staircases in matching natural travertine, with the veining kept as the quarry made it.",
+      "short": "Walls, floors and stairs in matching travertine.",
+      "from": 0.4,
+      "to": 0.53
     },
     {
       "id": "living",
-      "index": "03",
-      "label": "Hall & living",
-      "headline": "Book-matched. Slab by slab.",
-      "body": "Feature walls whose veins mirror perfectly, floating staircases, emerald fireplaces and floors polished to reflect the light.",
-      "short": "Book-matched walls, floating stairs, mirrored veins.",
-      "from": 0.33,
-      "to": 0.56
-    },
-    {
-      "id": "detail",
       "index": "04",
-      "label": "Detail",
-      "headline": "Every detail matters.",
-      "body": "Waterfall islands, splashbacks, vanities and inlays — templated on site and finished by hand.",
-      "short": "Waterfall islands, vanities and inlays, finished by hand.",
-      "from": 0.56,
-      "to": 0.72
+      "label": "Living",
+      "headline": "Natural stone, room by room.",
+      "body": "Fireplaces, feature walls and floors cut from natural stone, so every slab keeps its own character.",
+      "short": "Fireplaces, feature walls and floors in natural stone.",
+      "from": 0.53,
+      "to": 0.73
     },
     {
-      "id": "horizon",
+      "id": "kitchen",
       "index": "05",
-      "label": "Horizon",
+      "label": "Kitchen",
       "headline": "From factory to finished space.",
-      "body": "Pool decks to penthouses — supplied, installed and handed over on time by one accountable team.",
+      "body": "Islands, worktops and dining spaces — supplied, installed and handed over by one accountable team.",
       "short": "Supplied, installed and handed over by one team.",
-      "from": 0.72,
+      "from": 0.74,
       "to": 0.93
     }
   ]

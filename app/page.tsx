@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <ScrollFilm manifest={manifest as FilmManifest} chapters={chapterData.chapters} scrollLength={4} />
+      <ScrollFilm manifest={manifest as FilmManifest} chapters={chapterData.chapters} scrollLength={5} />
       <Intro />
       <Manifesto />
       <MaterialsStudio />
