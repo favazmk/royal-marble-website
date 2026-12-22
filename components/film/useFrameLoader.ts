@@ -154,11 +154,20 @@ export function useFrameLoader(spec: TierSpec | null) {
         );
       }
 
-      // Stream the remainder through a bounded queue.
-      let cursor = primeEnd;
+      // Stream the remainder through a bounded queue, coarse to fine: every 4th
+      // frame, then every 2nd, then the rest. The whole film can be scrubbed
+      // after about a quarter of the download, because getFrame falls back to
+      // the nearest loaded frame.
+      const rest = Array.from({ length: frameCount - primeEnd }, (_, k) => primeEnd + k);
+      const queue = [
+        ...rest.filter((i) => i % 4 === 0),
+        ...rest.filter((i) => i % 4 === 2),
+        ...rest.filter((i) => i % 2 === 1),
+      ];
+      let cursor = 0;
       const worker = async () => {
-        while (!cancelled && cursor < frameCount) {
-          const index = cursor;
+        while (!cancelled && cursor < queue.length) {
+          const index = queue[cursor];
           cursor += 1;
           await load(index, ext);
         }
