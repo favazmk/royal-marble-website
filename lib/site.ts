@@ -45,6 +45,7 @@ export const NAV = [
   { href: '/services', label: 'Services' },
   { href: '/materials', label: 'Materials & Facades' },
   { href: '/projects', label: 'Projects' },
+  { href: '/certificates', label: 'Certificates' },
 ] as const;
 
 export const STATS = [

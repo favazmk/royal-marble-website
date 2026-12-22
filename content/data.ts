@@ -289,6 +289,69 @@ export const CERTIFICATIONS = [
   { code: 'Cosentino', title: 'Recommended fabricator & installer', note: 'Letter of recommendation' },
 ];
 
+/**
+ * Facade-system certificates, shown in full on /certificates. Scans live in
+ * public/certificates/<slug>.webp|-sm.webp|.pdf, built from assets/certificates/
+ * by scripts/build-certificates.py. All four are issued to the sister company
+ * named in CERTIFICATE_HOLDER, exactly as printed on the certificates.
+ */
+export type Certificate = {
+  slug: string;
+  issuer: string;
+  /** What the certificate is for, as printed. */
+  title: string;
+  /** One line on what it means for a client. */
+  body: string;
+  date: string;
+  /** ISO year-month, for sorting and structured data. */
+  iso: string;
+  orientation: 'portrait' | 'landscape';
+};
+
+export const CERTIFICATE_HOLDER = 'Al Jouda Wal Eltizam Technical Services';
+
+export const CERTIFICATES: Certificate[] = [
+  {
+    slug: 'cosentino-dekton-facades',
+    issuer: 'Cosentino · Dekton',
+    title: 'Dekton Facades Hands-On Training',
+    body: 'Certificate of completion for the Dekton ventilated facade workshop at Cosentino City Dubai, run with fischer, RUBI and Kerakoll.',
+    date: 'May 2025',
+    iso: '2025-05',
+    orientation: 'landscape',
+  },
+  {
+    slug: 'rockany-z-bracket',
+    issuer: 'Rockany',
+    title: 'Fixation of Stainless-Steel Z-Bracket System',
+    body: 'Certified by the Rockany technical team to fix stainless-steel Z-bracket anchoring for stone and porcelain cladding.',
+    date: 'Sep 2022',
+    iso: '2022-09',
+    orientation: 'portrait',
+  },
+  {
+    slug: 'rockany-t-l-profiles',
+    issuer: 'Rockany',
+    title: 'Fixation of Aluminum T & L Profiles System',
+    body: 'Certified by the Rockany technical team to install aluminium T and L profile sub-frames for ventilated facades.',
+    date: 'Sep 2022',
+    iso: '2022-09',
+    orientation: 'portrait',
+  },
+  {
+    slug: 'al-jedar-rockany-universal',
+    issuer: 'Al Jedar Steel · Facade specialist',
+    title: 'Fixation of Aluminium Rockany Universal System',
+    body: 'Examined and certified by the Al Jedar Steel technical team on the Rockany Universal aluminium fixing system.',
+    date: 'Jul 2021',
+    iso: '2021-07',
+    orientation: 'portrait',
+  },
+];
+
+/** The bodies behind every certificate we hold, for the strip on the home page. */
+export const ISSUERS = ['ISO 9001 · 14001 · 45001', 'Cosentino', 'Dekton', 'Rockany', 'Al Jedar Steel'];
+
 export const FAQ = [
   {
     q: 'Do you supply only, or supply and install?',
@@ -312,7 +375,7 @@ export const FAQ = [
   },
   {
     q: 'Are you certified?',
-    a: 'Yes. Royal Marble Factory is certified to ISO 9001:2015, ISO 14001:2015 and ISO 45001:2018, fully insured, and recommended by Cosentino as a fabricator and installer.',
+    a: 'Yes. Royal Marble Factory is certified to ISO 9001:2015, ISO 14001:2015 and ISO 45001:2018, fully insured, and recommended by Cosentino as a fabricator and installer. Our sister company Al Jouda Wal Eltizam Technical Services holds facade-system certificates from Cosentino (Dekton), Rockany and Al Jedar Steel. All are on our certificates page.',
   },
 ];
 

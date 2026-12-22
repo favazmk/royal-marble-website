@@ -1,4 +1,6 @@
-import { CERTIFICATIONS, REVIEWS } from '@/content/data';
+import Link from 'next/link';
+
+import { CERTIFICATIONS, ISSUERS, REVIEWS } from '@/content/data';
 
 const STONES = ['Calacatta Gold', 'Statuario', 'Nero Marquina', 'Verde Guatemala', 'Travertine Navona', 'Azul Macaubas', 'Emperador', 'Carrara', 'Onyx', 'Quartzite', 'Granite', 'Cosentino surfaces'];
 import { SITE } from '@/lib/site';
@@ -15,8 +17,8 @@ export function Trust() {
         <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-end">
           <Heading id="trust-title" eyebrow="Quality you can verify" lines={['Certified.', '*Accountable.*']} />
           <Reveal x={26} delay={120} className="text-[var(--color-ink-2)] lg:max-w-lg lg:justify-self-end">
-            Quality, environmental and safety systems certified to international standards, fully insured, and recommended by
-            Cosentino as a fabricator and installer.
+            Quality, environmental and safety systems certified to international standards, fully insured, recommended by
+            Cosentino as a fabricator and installer, and facade fixing systems certified by Rockany and Al Jedar Steel.
           </Reveal>
         </div>
 
@@ -30,6 +32,18 @@ export function Trust() {
             </Reveal>
           ))}
         </div>
+
+        <Reveal className="mt-3 flex flex-col gap-5 rounded-[var(--radius-xl)] border border-[var(--color-line)] p-6 md:flex-row md:items-center md:justify-between md:p-7">
+          <div className="flex flex-wrap items-baseline gap-x-7 gap-y-3">
+            <p className="u-label text-[var(--color-ink-3)]">Certified by</p>
+            {ISSUERS.map((n) => (
+              <span key={n} className="text-[1.15rem] font-light [font-family:var(--font-outfit)]">{n}</span>
+            ))}
+          </div>
+          <Link href="/certificates" className="btn btn-dark shrink-0 self-start md:self-auto">
+            View all certificates <span className="btn-dot" aria-hidden="true"><ArrowIcon /></span>
+          </Link>
+        </Reveal>
 
         <div className="mt-3 grid gap-3 lg:grid-cols-[0.9fr_1.6fr]">
           <Reveal className="flex flex-col justify-between rounded-[var(--radius-xl)] bg-[var(--color-espresso)] p-7 text-[var(--color-paper)]">

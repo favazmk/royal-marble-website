@@ -16,11 +16,11 @@ export function Footer() {
               {SITE.legalName} — supply, cutting, polishing and installation of natural and engineered stone, from our own
               factory in Umm Al Quwain since {SITE.founded}.
             </p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {['ISO 9001', 'ISO 14001', 'ISO 45001', 'Cosentino recommended'].map((t) => (
-                <span key={t} className="u-pill border border-white/15 text-white/75">{t}</span>
+            <Link href="/certificates" className="mt-6 flex flex-wrap gap-2" aria-label="View our certificates">
+              {['ISO 9001', 'ISO 14001', 'ISO 45001', 'Cosentino recommended', 'Facade certificates'].map((t) => (
+                <span key={t} className="u-pill border border-white/15 text-white/75 transition-colors hover:border-[var(--color-gold-2)] hover:text-[var(--color-gold-2)]">{t}</span>
               ))}
-            </div>
+            </Link>
           </div>
 
           <div>
